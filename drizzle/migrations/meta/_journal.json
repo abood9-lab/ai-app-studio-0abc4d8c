@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796216513736,
+      "tag": "0000_import_creator_community_hub_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796216528102,
+      "tag": "0001_add_native_builds",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796216548706,
+      "tag": "0002_billing_plans_usage_payments",
+      "breakpoints": true
+    }
+  ]
+}
