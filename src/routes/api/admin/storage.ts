@@ -61,7 +61,7 @@ export const Route = createFileRoute("/api/admin/storage")({
             .limit(50),
         ]);
 
-        const daytonaConfigured = Boolean(process.env["DAYTONA_API_KEY"]?.trim());
+        const daytonaConfigured = Boolean((process.env["UDC_DAYTONA_API_KEY"] ?? process.env["DAYTONA_API_KEY"])?.trim());
         const cloudinaryUrl = process.env["CLOUDINARY_URL"]?.trim();
         const cloudinaryCloudName = process.env["CLOUDINARY_CLOUD_NAME"]?.trim() || null;
 

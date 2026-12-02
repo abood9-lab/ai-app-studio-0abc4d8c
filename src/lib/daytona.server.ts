@@ -1,4 +1,4 @@
-const GATEWAY_URL = "https://connector-gateway.lovable.dev/udc_daytona";
+const DAYTONA_API_URL = (process.env["DAYTONA_API_URL"]?.trim() || "https://app.daytona.io/api").replace(/\/$/, "");
 const WORKSPACE_DIR = "/home/daytona/workspace";
 
 const sandboxSchema = (value: unknown) => {
@@ -16,14 +16,12 @@ export async function daytonaRequest(
   method = "GET",
   body?: unknown,
 ): Promise<unknown> {
-  const key = process.env["UDC_DAYTONA_API_KEY"];
-  const gatewayKey = process.env["LOVABLE_API_KEY"];
-  if (!key || !gatewayKey) throw new Error("Daytona is not connected to this app yet");
-  const response = await fetch(`${GATEWAY_URL}${path}`, {
+  const key = (process.env["UDC_DAYTONA_API_KEY"] ?? process.env["DAYTONA_API_KEY"])?.trim();
+  if (!key) throw new Error("Daytona is not connected to this app yet");
+  const response = await fetch(`${DAYTONA_API_URL}${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${gatewayKey}`,
-      "X-Connection-Api-Key": key,
+      Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
