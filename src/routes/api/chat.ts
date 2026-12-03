@@ -4,6 +4,7 @@ import { streamChatCompletion, GatewayError } from "@lovable.dev/ai-gateway";
 import { z } from "zod";
 import { designSystemPrompt } from "@/lib/design-policy";
 import { AGENT_MAX_STEPS, agentSystemPrompt } from "@/lib/agent";
+import { swarmRolePrompt, type SwarmRole } from "@/lib/multi-agent";
 import {
   appPlatformSchema,
   getAppPlatform,
@@ -23,7 +24,8 @@ const ChatRequestSchema = z.object({
     .max(60),
   provider: z.enum(["lovable", "openrouter", "groq", "gemini"]).default("lovable"),
   model: z.string().max(128).optional(),
-  mode: z.enum(["build", "plan", "design", "agent"]).default("build"),
+  mode: z.enum(["build", "plan", "design", "agent", "swarm"]).default("build"),
+  swarmRole: z.enum(["architect", "coder", "devops", "reviewer"]).optional(),
   appPlatform: appPlatformSchema.default("web"),
   phase: z.enum(["response", "questions"]).default("response"),
   files: z
@@ -65,10 +67,11 @@ function cloudPrompt(cloud: CloudContext): string {
 }
 
 function buildSystemPrompt(
-  mode: "build" | "plan" | "design" | "agent",
+  mode: "build" | "plan" | "design" | "agent" | "swarm",
   phase: "response" | "questions",
   cloud: CloudContext,
   appPlatform: AppPlatform,
+  swarmRole?: SwarmRole,
 ): string {
   if (phase === "questions")
     return [
@@ -114,6 +117,7 @@ function buildSystemPrompt(
     mode === "design" || appPlatform !== "web" ? "" : cloudPrompt(cloud),
     mode === "design" ? designSystemPrompt() : "",
     mode === "agent" ? agentSystemPrompt(AGENT_MAX_STEPS) : "",
+    mode === "swarm" ? swarmRolePrompt(swarmRole ?? "coder") : "",
   ].join("\n");
 }
 
@@ -262,6 +266,7 @@ export const Route = createFileRoute("/api/chat")({
             parsedBody.phase,
             parsedBody.cloud,
             parsedBody.appPlatform,
+            parsedBody.swarmRole,
           ) +
           skillsPrompt +
           (parsedBody.secretNames.length

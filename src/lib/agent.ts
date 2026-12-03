@@ -5,7 +5,7 @@ export const AGENT_MAX_STEPS = 8;
 
 /** Modes whose replies write project files into the workspace. */
 export function writesFiles(kind: ExecutionMode): boolean {
-  return kind === "build" || kind === "design" || kind === "agent";
+  return kind === "build" || kind === "design" || kind === "agent" || kind === "swarm";
 }
 
 /** Reads the <agentStatus> tag the agent ends each step with; a missing tag counts as done. */

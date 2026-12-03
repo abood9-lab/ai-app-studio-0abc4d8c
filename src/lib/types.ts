@@ -1,6 +1,6 @@
 export type ProviderId = "lovable" | "openrouter" | "groq" | "gemini";
 export type ModelCategory = "free" | "coding" | "reasoning" | "fast";
-export type ExecutionMode = "build" | "plan" | "design" | "agent";
+export type ExecutionMode = "build" | "plan" | "design" | "agent" | "swarm";
 export type RuntimeEnvironment = "webcontainer" | "daytona";
 
 export interface ModelInfo {
@@ -34,6 +34,8 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   kind?: ExecutionMode;
+  /** Which multi-agent team member wrote this message. */
+  agent?: "architect" | "coder" | "devops" | "reviewer" | "supervisor";
 }
 
 export interface ChatSession {

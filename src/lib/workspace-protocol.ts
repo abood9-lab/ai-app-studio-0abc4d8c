@@ -62,7 +62,7 @@ export function streamedFiles(text: string, completeOnly = false): Record<string
 
 export function visibleAssistantText(text: string): string {
   return text
-    .replace(/<(secretRequest|cloudSchema|thinking)>[\s\S]*?(?:<\/\1>|$)/g, "")
+    .replace(/<(secretRequest|cloudSchema|thinking|swarmPlan|agentCommand)>[\s\S]*?(?:<\/\1>|$)/g, "")
     .replace(/<nativeBuild\s*\/?>(?:\s*<\/nativeBuild>)?/gi, "");
 }
 

@@ -1,4 +1,4 @@
-import { Bot, ChevronDown, Hammer, ListChecks, Paintbrush } from "lucide-react";
+import { Bot, ChevronDown, Users, Hammer, ListChecks, Paintbrush } from "lucide-react";
 import type { ExecutionMode } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +14,7 @@ const MODES = [
   { id: "plan", label: "Plan", icon: ListChecks },
   { id: "design", label: "Design", icon: Paintbrush },
   { id: "agent", label: "Agent", icon: Bot },
+  { id: "swarm", label: "Multi-Agent", icon: Users },
 ] as const;
 
 interface ModeSelectorProps {
